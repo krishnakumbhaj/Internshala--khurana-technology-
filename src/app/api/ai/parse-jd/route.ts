@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 // use Gemini
-// import { parseJobDescriptionGemini } from '@/app/AI/geminiService';
+import { parseJobDescriptionGemini } from '@/app/AI/geminiService';
 
 // use OpenAI
-import { parseJobDescriptionOpenAI } from '@/app/AI/openaiService';
+// import { parseJobDescriptionOpenAI } from '@/app/AI/openaiService';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/options';
 
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     }
 
     // All AI logic lives in the service layer, not here
-    const parsedData = await parseJobDescriptionOpenAI(jobDescription);
+    const parsedData = await parseJobDescriptionGemini(jobDescription);
 
     // Combine parsed data with user-provided metadata
     const data = {
