@@ -35,6 +35,9 @@ interface ParsedJD {
   role: string;
   location: string;
   seniority: string;
+  salaryRange: string;
+  jobDescriptionLink: string;
+  notes: string;
   requiredSkills: string[];
   niceToHaveSkills: string[];
   resumeSuggestions: string[];
@@ -97,7 +100,9 @@ const T = {
   cardDate:    (t: Theme) => t === 'dark' ? 'text-slate-500'                          : 'text-slate-400',
   // FIX: edit/delete buttons are now always visible (not hidden behind hover)
   cardEditBtn: (t: Theme) => t === 'dark' ? 'text-slate-400 hover:text-amber-400 bg-white/[0.04] hover:bg-amber-400/10' : 'text-slate-500 hover:text-amber-600 bg-slate-100 hover:bg-amber-50',
-  cardDelBtn:  (_t: Theme) => 'text-red-400/70 hover:text-red-400 bg-red-500/[0.06] hover:bg-red-500/15',
+  cardDelBtn:  (t: Theme) => t === 'dark'
+    ? 'text-red-400/70 hover:text-red-400 bg-red-500/[0.06] hover:bg-red-500/15'
+    : 'text-red-500/80 hover:text-red-600 bg-red-500/10 hover:bg-red-500/20',
   grip:        (t: Theme) => t === 'dark' ? 'text-slate-600'                          : 'text-slate-300',
   modal:       (t: Theme) => t === 'dark' ? 'border-white/10 bg-[#0f0f14]'            : 'border-slate-200 bg-white',
   modalTitle:  (t: Theme) => t === 'dark' ? 'text-slate-100'                          : 'text-slate-800',
@@ -484,7 +489,7 @@ function AppFormModal({ initial, onSave, onClose, theme }: {
         try { const e = await res.json(); msg = e.message || msg; } catch { /* ignore */ }
         throw new Error(msg);
       }
-      const json: { success: boolean; data?: any; message?: string } = await res.json();
+      const json: { success: boolean; data?: Partial<ParsedJD>; message?: string } = await res.json();
       if (!json.success || !json.data) throw new Error(json.message || 'Unexpected AI response');
       const { data } = json;
       setForm((f) => ({

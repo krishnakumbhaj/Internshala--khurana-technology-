@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 // use Gemini
-import { parseJobDescriptionGemini } from '@/app/AI/geminiService';
+// import { parseJobDescriptionGemini } from '@/app/AI/geminiService';
 
 // use OpenAI
 import { parseJobDescriptionOpenAI } from '@/app/AI/openaiService';
